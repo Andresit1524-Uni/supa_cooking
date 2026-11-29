@@ -15,3 +15,26 @@
 2. Deberás poner platos en un inventario, mandarlos al fregadero y ponerlos a la derecha
 3. No hay que secar los platos.
 4. Habrá un límite de tiempo para lavar los platos
+
+
+## Flujo de funcionamiento
+```mermaid
+sequenceDiagram
+    actor Jugador
+    participant Mostrador
+    participant Inventario
+    participant Cocina
+    participant Lavaplatos
+
+    Jugador ->> Mostrador: Inicia la jornada
+    Mostrador ->> Jugador: Debes atender clientes
+    Jugador ->> Inventario: Gestiona el inventario con tus ingredientes
+    Mostrador ->> Jugador: Se genera una orden y se inserta en la cola de pedidos
+    Jugador ->> Mostrador: Se extrae el pedido al frente de la cola
+    Jugador ->> Cocina: Se busca la receta en el árbol de recetas para comparar la secuencia
+    Jugador ->> Cocina: Por cada ingrediente seleccionado, se añade a la pila de armado
+    Jugador ->> Cocina: Cocina el plato con los ingredientes correctos
+    Jugador ->> Mostrador: Entrega el plato
+    Mostrador ->> Lavaplatos: El plato se añade solo al acabarse
+    Jugador ->> Lavaplatos: Lava los platos al final del día
+```
