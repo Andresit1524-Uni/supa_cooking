@@ -20,3 +20,8 @@ Este proyecto usa **Godot 4.7.2 versión .NET** y **.NET 10**. C# será para:
 4. Cualquier otro uso que lo exiga luego
 
 Se usará GDScript para el resto del juego.
+
+## Disclaimer del uso de IA
+La IA ha sido utilizada en este proyecto para búsqueda de información, análisis del mismo y corrección de errores. La implementación y diseño corren por cuenta de los integrantes del grupo.
+
+Detalles sobre el rol de la IA en el archivo [AGENTS](AGENTS.md)
