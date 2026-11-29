@@ -9,6 +9,7 @@ mindmap
         Desarrollo
             Godot Engine
             GDScript
+            C# / .NET
         Lógica
             Escenas y nodos
             Estructuras de datos
@@ -21,7 +22,7 @@ mindmap
                 Atención al cliente
                 Eficiencia
                 Precios
-        Intefaz
+        Interfaz
             Botones
             Entrada de teclado y mouse
         Gráficos

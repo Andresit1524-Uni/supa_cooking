@@ -28,7 +28,7 @@ InventoryManager ..> Inventory: Actualiza inventarios
 Inventory ..> TileBar: Actualiza la vista
 ```
 
-> `Inventory` estará implementado sobre una clase custom de diccionarios. Más detalles en [Diccionarios](./dictionaries.md)
+> `Inventory` estará implementado sobre una clase custom de diccionarios. Más detalles en [Diccionarios](./inventory_by_dictionaries.md)
 
 El orden de las interacciones es el siguiente:
 
@@ -58,9 +58,9 @@ TileBar -->> Tile: Actualiza los sprites y cantidades de cada casilla
 ```
 
 ## Orden de la transferencia
-El `TileBar` de destino puede ser el jugador (porque elegimos una casilla de la bodega, por ejemplo) o la casilla externa (ej. si estamos en la mesa, la mesa es el destino), donde el jugador es el emisor. Como solo existen dos ordenes posibles (jugador a externo y viceversa), podemos simplificar el proceso enormemente.
+El `TileBar` de destino puede ser el jugador (porque elegimos una casilla de la bodega, por ejemplo) o la casilla externa (ej. si estamos en la mesa, la mesa es el destino), donde el jugador es el emisor. Como solo existen dos órdenes posibles (jugador a externo y viceversa), podemos simplificar el proceso enormemente.
 
-El enviar la referencia propia en la señal, el `InventoryManager` determina cual caso es al clic usando referencias registradas por señales:
+El enviar la referencia propia en la señal, el `InventoryManager` determina cuál caso es al clic usando referencias registradas por señales:
 
 ```mermaid
 flowchart LR

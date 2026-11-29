@@ -24,4 +24,4 @@ SCDictionary ..> DynamicArray: Implementación
 La clase diccionario se le coloca un prefijo `SC` porque `Dictionary` ya es clase base de Godot.
 
 ## Unificación de items
-De [FoodData](food_data.md) sabemos que tenemos dos enumeradores que contienen los ingredientes y los platos. Ahora los unificaremos en el enumerador `Food.Items`.
+De [FoodData (anterior)](deprecated/old_food_data.mmd) sabemos que tenemos dos enumeradores que contienen los ingredientes y los platos. Ahora los unificaremos en el enumerador `Food.Items`. Más detalles [aquí](food_data.md).
