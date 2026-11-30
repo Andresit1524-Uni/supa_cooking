@@ -1,49 +1,85 @@
-# Arquitectura del Sistema de Inventario
-
-El sistema está diseñado bajo el patrón **Modelo-Vista (MV)** desacoplado mediante eventos reactivos.
-
----
-
-## Diagrama de Arquitectura
+# Inventario
+El inventario en Supa Cooking se estructura con las siguientes clases. Usaremos anotaciones para autoloads o clases de Godot que heredan. Si no tienen anotaciones, heredan de `Node` o `RefCounted`.
 
 ```mermaid
-flowchart
-    subgraph Modelo ["Capa de Datos y Dominio"]
-        Inventory["Inventory (Node)"]
-        Stack["Inventory.Stack (Subclase)"]
-        Inventory -->|contiene| Stack
-    end
+classDiagram
+direction LR
 
-    subgraph Eventos ["Capa de Comunicación"]
-        SignalBus["SignalBus (Autoload)"]
-    end
+namespace Interfaz {
+    class Tile {<<Button>>}
+    class TileBar {<<GridContainer>>}
+}
 
-    subgraph Vista ["Capa de Presentación (UI)"]
-        TileBar["TileBar (GridContainer)"]
-        Tile["Tile (Button)"]
-        TileBar -->|contiene| Tile
-    end
+class InventoryManager {
+    <<Autoload>>
+    TileBar player_tilebar
+    TileBar interaction_tilebar
+    transfer(from: TileBar, inventory: Inventory)
+}
 
-    Inventory -->|"inventory_updated(stacks)"| SignalBus
-    SignalBus -->|"notifica"| TileBar
-    TileBar -->|"mapea datos"| Tile
+class Inventory
+
+%% Interfaz y TileBars
+Tile --* TileBar: 1..*
+TileBar o-- Inventory: 1
+TileBar --> InventoryManager: Se registra (jugador o externo)
+Tile ..> InventoryManager: Emite transferencia al clic
+InventoryManager ..> Inventory: Actualiza inventarios
+Inventory ..> TileBar: Actualiza la vista
 ```
 
----
+> `Inventory` estará implementado sobre una clase custom de diccionarios. Más detalles en [Diccionarios](./inventory_by_dictionaries.md)
 
-## Responsabilidades por Componente
+El orden de las interacciones es el siguiente:
 
-| Capa | Componente | Tipo | Responsabilidad |
-| :--- | :--- | :--- | :--- |
-| **Dominio** | `Inventory.Stack` | Clase interna | Unidad atómica de almacenamiento. Define la capacidad máxima de apilamiento (`MAX_SIZE`), tipo de ingrediente y conteo. |
-| **Dominio** | `Inventory` | `Node` | Único dueño del estado del inventario. Administra la colección de `Stack`, valida reglas de capacidad y expone la API de modificación (`push`, `pop`). |
-| **Canal** | `SignalBus` | Autoload global | Desacopla la lógica del juego de la interfaz. Emite cambios de estado sin que el dominio conozca a la UI. |
-| **Vista** | `TileBar` | `GridContainer` | Contenedor de interfaz. Gestiona el ciclo de vida de los casilleros visuales (`Tile`) y sincroniza su cantidad e índices con el estado recibido. |
-| **Vista** | `Tile` | `Button` | Elemento visual pasivo. Recibe valores planos (`ingredient`, `count`) y actualiza su icono y etiqueta numérica . |
+```mermaid
+sequenceDiagram
 
----
+actor Jugador
+participant Tile
+participant TileBar
+participant Inventory
+participant InventoryManager
 
-## Flujo de Datos
-1. **Mutación:** Un actor externo invoca `push()` o `pop()` en `Inventory`.
-2. **Notificación:** `Inventory` aplica los cambios en sus `Stack` y publica el arreglo resultante a través de `SignalBus.inventory_updated`.
-3. **Renderizado:** `TileBar` escucha el evento y transfiere directamente los valores a sus casillas `Tile` hijas.
+# Emisión
+Jugador -->> Tile: El jugador presiona una casilla
+Tile -->> TileBar: Notifica a su TileBar
+TileBar -->> Inventory: El TileBar accede a su inventario
+TileBar -->> InventoryManager: Envía su referencia y su inventario
+
+# Recepción
+InventoryManager -->> TileBar: Accede al TileBar de destino
+TileBar -->> Inventory: Accede al inventario de destino
+InventoryManager -->> Inventory: Actualiza los dos inventarios implicados
+
+# Interfaz
+Inventory -->> TileBar: Cada inventario manda a actualizar su TileBar
+TileBar -->> Tile: Actualiza los sprites y cantidades de cada casilla
+```
+
+## Orden de la transferencia
+El `TileBar` de destino puede ser el jugador (porque elegimos una casilla de la bodega, por ejemplo) o la casilla externa (ej. si estamos en la mesa, la mesa es el destino), donde el jugador es el emisor. Como solo existen dos órdenes posibles (jugador a externo y viceversa), podemos simplificar el proceso enormemente.
+
+El enviar la referencia propia en la señal, el `InventoryManager` determina cuál caso es al clic usando referencias registradas por señales:
+
+```mermaid
+flowchart LR
+
+R([TileBar se registra]) --> J{¿El nodo padre es el jugador?}
+J -->|Sí| IJ[Es inventario de jugador]
+J -->|No| IE[Es inventario externo]
+
+IJ & IE --> I[Registra como el inventario del tipo correspondiente]
+```
+El TileBar del jugador se registra al arrancar y los demás al interactuar. Luego se quitan del registro cuando acaba la interacción.
+
+```mermaid
+flowchart LR
+
+C([Clic en un TileBar]) --> V[Se envía la referencia del TileBar de origen al InventoryManager]
+V --> J{¿Es el TileBar del jugador?}
+J -->|Sí| EE[Envía al TileBar externo]
+J -->|No| EJ[Envía al TileBar del jugador]
+```
+
+Bajo este nuevo esquema **`SignalBus` desaparece**.
