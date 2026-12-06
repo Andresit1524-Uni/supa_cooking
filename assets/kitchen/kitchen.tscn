@@ -7809,3 +7809,5 @@ layout_mode = 1
 offset_top = -296.0
 offset_bottom = -168.0
 mouse_filter = 0
+columns = 8
+capacity = 24
