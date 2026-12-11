@@ -71,9 +71,9 @@ func change_transparency(transparent: bool) -> void:
 
 func connect_pressed() -> void:
 	for child: Tile in get_children():
-		if child.pressed.is_connected(func(): _on_child_pressed(child)):
-			continue
-		child.pressed.connect(func(): _on_child_pressed(child))
+		if not child.pressed.is_connected(_on_child_pressed.bind(child)):
+			child.pressed.connect(_on_child_pressed.bind(child))
+
 
 func _on_child_pressed(child: Tile):
 	if objetive == null:
