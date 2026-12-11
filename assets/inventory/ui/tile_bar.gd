@@ -51,7 +51,7 @@ func _set_capacity() -> bool:
 
 
 ## Actualiza el HashMap de los objetos de la tilebar junto a la parte visual
-func update_bar(key: FoodData.Ingredients, value: int) -> bool:
+func update_bar(key: Food.Items, value: int) -> bool:
 	var current_amount: int = bar_objects.get(key, 0) + value
 
 	if current_amount < 0:
@@ -88,7 +88,7 @@ func update_bar(key: FoodData.Ingredients, value: int) -> bool:
 		if i < tiles.size():
 			tile.set_data(tiles[i].key, tiles[i].amount)
 		else:
-			tile.set_data(FoodData.Ingredients.NONE, 0)
+			tile.set_data(Food.Items.NONE, 0)
 
 	return true
 
@@ -100,7 +100,7 @@ func change_transparency(transparent: bool) -> void:
 
 
 ## Calcula la cantidad de tiles que se necesitan para poder hacer una operación de añadir
-func _required_tiles(target_key: FoodData.Ingredients, target_amount: int) -> int:
+func _required_tiles(target_key: Food.Items, target_amount: int) -> int:
 	var total_tiles: int = 0
 
 	for food in bar_objects.keys():
@@ -127,10 +127,10 @@ func _on_child_pressed(child: Tile):
 
 
 ## realiza la transferencia de objetos entre barras
-func _transfer_data(ingredient: FoodData.Ingredients, tilebar: TileBar) -> void:
+func _transfer_data(ingredient: Food.Items, tilebar: TileBar) -> void:
 	if tilebar == self:
 		return
-	if ingredient == FoodData.Ingredients.NONE:
+	if ingredient == Food.Items.NONE:
 		return
 	if tilebar.update_bar(ingredient, 1):
 		update_bar(ingredient, -1)

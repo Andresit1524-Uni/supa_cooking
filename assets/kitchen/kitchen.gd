@@ -7,8 +7,4 @@ extends Node2D
 func _ready() -> void:
 	inventory_bar.objetive = inventory_bar_2
 	inventory_bar_2.objetive = inventory_bar
-	inventory_bar_2.update_bar(FoodData.Ingredients.BREAD, 50)
-
-
-func _process(_delta: float) -> void:
-	pass
+	inventory_bar_2.update_bar(Food.Items.BREAD, 50)
