@@ -1,10 +1,12 @@
-extends Node2D
+## Escena de la cocina
+class_name Kitchen extends Node2D
 
-@onready var inventory_bar: TileBar = $CanvasLayer/UI/InventoryBar
-@onready var inventory_bar_2: TileBar = $CanvasLayer/UI/InventoryBar2
+
+@onready var inventory_bar: TileBar = %InventoryBar
+@onready var inventory_bar_2: TileBar = %InventoryBar2
 
 
 func _ready() -> void:
-	inventory_bar.objetive = inventory_bar_2
-	inventory_bar_2.objetive = inventory_bar
+	inventory_bar.objective = inventory_bar_2
+	inventory_bar_2.objective = inventory_bar
 	inventory_bar_2.update_bar(Food.Items.BREAD, 50)

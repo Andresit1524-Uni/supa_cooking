@@ -15,7 +15,7 @@ class_name TileBar extends GridContainer
 ## Recurso [FoodSprites] para acceder a los sprites
 @export var food_sprites: FoodSprites
 ## Tilebar a la que se dirigirán los objetos que se transladen
-@export var objetive: TileBar
+@export var objective: TileBar
 ## HashMap que almacena los objetos que tiene la barra actual
 @export var bar_objects: Dictionary
 
@@ -47,6 +47,7 @@ func _set_capacity() -> bool:
 		var child := get_child(get_child_count() - 1)
 		remove_child(child)
 		child.queue_free()
+
 	return true
 
 
@@ -112,6 +113,7 @@ func _required_tiles(target_key: Food.Items, target_amount: int) -> int:
 
 	return total_tiles
 
+
 ## Conecta las señales de cuando se presiona algún tile
 func connect_pressed() -> void:
 	for child: Tile in get_children():
@@ -121,12 +123,12 @@ func connect_pressed() -> void:
 
 ## Recibe la señal de cuando se presiona algún tile
 func _on_child_pressed(child: Tile):
-	if objetive == null:
+	if objective == null:
 		return
-	_transfer_data(child.ingredient, objetive)
+	_transfer_data(child.ingredient, objective)
 
 
-## realiza la transferencia de objetos entre barras
+## Realiza la transferencia de objetos entre barras
 func _transfer_data(ingredient: Food.Items, tilebar: TileBar) -> void:
 	if tilebar == self:
 		return
