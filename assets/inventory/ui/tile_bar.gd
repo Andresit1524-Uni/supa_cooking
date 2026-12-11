@@ -18,13 +18,12 @@ class_name TileBar extends GridContainer
 @export var objetive: TileBar
 
 
-
 func _ready() -> void:
 	SignalBus.inventory_updated.connect(_update_bar)
 	connect_pressed()
 	for child: Tile in get_children():
 		child.food_sprites = food_sprites
-	
+
 
 ## Actualiza la capacidad de casillas y retorna si hubo cambios
 func _set_capacity() -> bool:
@@ -59,7 +58,7 @@ func _update_bar(stacks: Array[Inventory.Stack]) -> void:
 		if not tile: continue
 
 		tile.set_data(
-			stacks[i].type if i < stacks.size() else FoodData.Ingredients.NONE,
+			stacks[i].type if i < stacks.size() else Food.Items.NONE,
 			stacks[i].count if i < stacks.size() else 0
 		)
 
@@ -72,15 +71,14 @@ func change_transparency(transparent: bool) -> void:
 
 func connect_pressed() -> void:
 	for child: Tile in get_children():
-		if child.pressed.is_connected(func() :_on_child_pressed(child)):
+		if child.pressed.is_connected(func(): _on_child_pressed(child)):
 			continue
-		child.pressed.connect(func() :_on_child_pressed(child))
+		child.pressed.connect(func(): _on_child_pressed(child))
 
-func _on_child_pressed(child: Tile ):
+func _on_child_pressed(child: Tile):
 	if objetive == null:
 		return
 	_transfer_data(Inventory.Stack.new(child.ingredient, child.count), objetive)
-	
 
 
 func _transfer_data(items: Inventory.Stack, tilebar: TileBar) -> void:

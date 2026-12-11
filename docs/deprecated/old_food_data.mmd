@@ -1,0 +1,24 @@
+classDiagram
+direction LR
+
+%% Autoload de datos
+namespace FoodData {
+    class Ingredients { <<enum>> }
+    class Dishes { <<enum>> }
+}
+
+%% Sprites
+class FoodSprites {
+    <<Resource>>
+    +Dictionary~Ingredients, Texture2D~ ingredient_sprites
+    +Dictionary~Dishes, Texture2D~ dish_sprites
+}
+
+%% Recetas
+class FoodRecipes {
+    +Dictionary~Dishes, Array~Ingredients~~ recipes_ingredients
+}
+
+FoodSprites --o Ingredients
+FoodSprites --o Dishes
+FoodRecipes --o Dishes

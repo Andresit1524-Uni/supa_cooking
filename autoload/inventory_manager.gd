@@ -6,10 +6,10 @@ class_name Inventory extends Node
 class Stack:
 	const MAX_SIZE = 10
 
-	var type := FoodData.Ingredients.NONE
+	var type := Food.Items.NONE
 	var count: int = 0
 
-	func _init(new_type: FoodData.Ingredients, new_count: int) -> void:
+	func _init(new_type: Food.Items, new_count: int) -> void:
 		type = new_type
 		count = new_count
 
@@ -17,12 +17,9 @@ class Stack:
 		return count >= MAX_SIZE
 
 	## Inserta la cantidad dada y retorna la cantidad insertada con éxito
-	func push(new_type: FoodData.Ingredients, amount: int) -> int:
-		if type != FoodData.Ingredients.NONE and type != new_type:
-			return 0
-
-		if type == FoodData.Ingredients.NONE:
-			type = new_type
+	func push(new_type: Food.Items, amount: int) -> int:
+		if type != Food.Items.NONE and type != new_type: return 0
+		if type == Food.Items.NONE: type = new_type
 
 		var space := MAX_SIZE - count
 		var added := mini(amount, space)
@@ -37,7 +34,7 @@ class Stack:
 		var removed := mini(amount, count)
 		count -= removed
 		if count == 0:
-			type = FoodData.Ingredients.NONE
+			type = Food.Items.NONE
 
 		return removed
 
@@ -56,11 +53,11 @@ func _init_stacks(tilebar: TileBar) -> void:
 		return
 	max_capacity = tilebar.capacity
 	for i in max_capacity:
-		items.append(Stack.new(FoodData.Ingredients.NONE, 0))
+		items.append(Stack.new(Food.Items.NONE, 0))
 
 
 ## Añade los elementos dados y retorna la cuenta de cuántos fueron transferidos
-func push(type: FoodData.Ingredients, amount: int, tilebar: TileBar) -> int:
+func push(type: Food.Items, amount: int, tilebar: TileBar) -> int:
 	var remaining := amount
 
 	# Intentar stackear en stacks existentes del mismo tipo
@@ -72,7 +69,7 @@ func push(type: FoodData.Ingredients, amount: int, tilebar: TileBar) -> int:
 	# Si sobra, colocar en stacks vacíos
 	for stack in items:
 		if remaining <= 0: break
-		if stack.type == FoodData.Ingredients.NONE:
+		if stack.type == Food.Items.NONE:
 			remaining -= stack.push(type, remaining)
 
 	var transferred := amount - remaining
@@ -85,7 +82,7 @@ func push(type: FoodData.Ingredients, amount: int, tilebar: TileBar) -> int:
 
 
 ## Retira los elementos dados y retorna la cuenta de cuántos fueron transferidos
-func pop(type: FoodData.Ingredients, amount: int, tilebar: TileBar) -> int:
+func pop(type: Food.Items, amount: int, tilebar: TileBar) -> int:
 	var remaining := amount
 
 	# Retirar en orden inverso (LIFO)
