@@ -3,7 +3,7 @@ class_name Tile extends Button
 
 
 ## Ingrediente que almacena la casilla
-@export var ingredient := FoodData.Ingredients.NONE:
+@export var ingredient := Food.Items.NONE:
 	set(value):
 		ingredient = value
 		_set_sprite(value)
@@ -27,7 +27,7 @@ func _ready() -> void:
 
 
 ## Configura el estado visual de la casilla
-func set_data(new_ingredient: FoodData.Ingredients, new_count: int) -> void:
+func set_data(new_ingredient: Food.Items, new_count: int) -> void:
 	ingredient = new_ingredient
 	count = new_count
 	label.visible = new_count != 0
@@ -40,6 +40,6 @@ func _update_label() -> void:
 
 
 ## Coloca el sprite del alimento dado
-func _set_sprite(new_ingredient: FoodData.Ingredients) -> void:
+func _set_sprite(new_ingredient: Food.Items) -> void:
 	if not food_sprites: return
 	icon = food_sprites.ingredient_sprites.get(new_ingredient)

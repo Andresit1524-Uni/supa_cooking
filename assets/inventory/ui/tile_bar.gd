@@ -14,15 +14,17 @@ class_name TileBar extends GridContainer
 @export var tile_scene: PackedScene
 ## Recurso [FoodSprites] para acceder a los sprites
 @export var food_sprites: FoodSprites
-## Tilebar a la que se dirigirán los objetos que se transladen 
+## Tilebar a la que se dirigirán los objetos que se transladen
 @export var objetive: TileBar
 ## HashMap que almacena los objetos que tiene la barra actual
 @export var bar_objects: Dictionary
+
 
 func _ready() -> void:
 	connect_pressed()
 	for child: Tile in get_children():
 		child.food_sprites = food_sprites
+
 
 ## Actualiza la capacidad de casillas y retorna si hubo cambios
 func _set_capacity() -> bool:
@@ -51,7 +53,7 @@ func _set_capacity() -> bool:
 ## Actualiza el HashMap de los objetos de la tilebar junto a la parte visual
 func update_bar(key: FoodData.Ingredients, value: int) -> bool:
 	var current_amount: int = bar_objects.get(key, 0) + value
-	
+
 	if current_amount < 0:
 		return false
 	# Si se van a ingresar objetos a la nueva barra, primero se comprueba
@@ -60,7 +62,7 @@ func update_bar(key: FoodData.Ingredients, value: int) -> bool:
 		var req_tiles = _required_tiles(key, current_amount)
 		if req_tiles > get_child_count():
 			return false
-			
+
 	#Si una clave queda en 0, se borra, si no, se actualiza en el HashMap
 	if current_amount <= 0:
 		bar_objects.erase(key)
@@ -68,7 +70,7 @@ func update_bar(key: FoodData.Ingredients, value: int) -> bool:
 		bar_objects.set(key, current_amount)
 	# Arreglo auxiliar para poder mostrar la parte visual de lo contenido
 	var tiles: Array[Dictionary] = []
-	
+
 	# Se recorre el HashMap y se colocan los objetos en la interfaz visual
 	for food in bar_objects.keys():
 		var total: int = bar_objects.get(food)
@@ -77,7 +79,7 @@ func update_bar(key: FoodData.Ingredients, value: int) -> bool:
 			var amount: int = mini(total, 10)
 			tiles.append({"key": food, "amount": amount})
 			total -= amount
-			
+
 	# Se actualizan los tiles para que muestren lo almacenado
 	for i in get_child_count():
 		var tile := get_child(i) as Tile
@@ -87,6 +89,7 @@ func update_bar(key: FoodData.Ingredients, value: int) -> bool:
 			tile.set_data(tiles[i].key, tiles[i].amount)
 		else:
 			tile.set_data(FoodData.Ingredients.NONE, 0)
+
 	return true
 
 
@@ -99,30 +102,28 @@ func change_transparency(transparent: bool) -> void:
 ## Calcula la cantidad de tiles que se necesitan para poder hacer una operación de añadir
 func _required_tiles(target_key: FoodData.Ingredients, target_amount: int) -> int:
 	var total_tiles: int = 0
-	
+
 	for food in bar_objects.keys():
 		if food == target_key:
 			continue
 		else:
-			total_tiles += ceili(float(bar_objects.get(food))/ 10)
-	total_tiles += ceili(float(target_amount)/ 10)
-	
+			total_tiles += ceili(float(bar_objects.get(food)) / 10)
+	total_tiles += ceili(float(target_amount) / 10)
+
 	return total_tiles
 
 ## Conecta las señales de cuando se presiona algún tile
 func connect_pressed() -> void:
 	for child: Tile in get_children():
-		if child.pressed.is_connected(func() :_on_child_pressed(child)):
-			continue
-		child.pressed.connect(func() :_on_child_pressed(child))
+		if not child.pressed.is_connected(_on_child_pressed.bind(child)):
+			child.pressed.connect(_on_child_pressed.bind(child))
 
 
 ## Recibe la señal de cuando se presiona algún tile
-func _on_child_pressed(child: Tile ):
+func _on_child_pressed(child: Tile):
 	if objetive == null:
 		return
 	_transfer_data(child.ingredient, objetive)
-	
 
 
 ## realiza la transferencia de objetos entre barras

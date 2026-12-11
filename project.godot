@@ -17,7 +17,6 @@ config/features=PackedStringArray("4.7", "C#")
 
 [autoload]
 
-FoodData="*res://autoload/food_data.gd"
 SignalBus="*res://autoload/signal_bus.gd"
 
 [display]
