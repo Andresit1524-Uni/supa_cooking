@@ -18,7 +18,6 @@ config/features=PackedStringArray("4.7", "C#")
 [autoload]
 
 SignalBus="*res://autoload/signal_bus.gd"
-InventoryManager="*uid://k1606dg5swm4"
 
 [display]
 
