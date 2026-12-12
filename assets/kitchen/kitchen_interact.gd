@@ -19,7 +19,8 @@ extends Node2D
 @onready var microwave: Area2D = $microwave
 @onready var stove: Area2D = $stove
 @onready var queue: Area2D = $queue
-@onready var npcqueue: NPCQueue = $"../NpcQueue"
+@onready var npc_queue: NPCQueue = $queue/NpcQueue
+
 
 
 

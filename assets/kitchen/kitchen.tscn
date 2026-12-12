@@ -7799,13 +7799,17 @@ grow_vertical = 2
 mouse_filter = 1
 
 [node name="InventoryBar" parent="CanvasLayer/UI" unique_id=1841902702 instance=ExtResource("6_k5vxi")]
+unique_name_in_owner = true
 layout_mode = 1
 offset_top = -128.0
 offset_bottom = 0.0
 mouse_filter = 0
 
 [node name="InventoryBar2" parent="CanvasLayer/UI" unique_id=288530972 instance=ExtResource("6_k5vxi")]
+unique_name_in_owner = true
 layout_mode = 1
 offset_top = -296.0
 offset_bottom = -168.0
 mouse_filter = 0
+columns = 8
+capacity = 24
