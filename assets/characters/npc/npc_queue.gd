@@ -46,9 +46,10 @@ func pop_npc() -> void:
 	var front: NPCCharacter = npc_list.pop_front()
 	front.send_to(to_global(Vector2.LEFT * WALK_DISTANCE), false)
 
-	# Adelanta los demás
-	for npc in npc_list:
-		npc.send_to(npc.global_position + Vector2.UP * distance, false)
+	# Adelanta los demás a su posición exacta en la fila
+	for i in npc_list.size():
+		var target_pos := to_global(Vector2.DOWN * distance * i)
+		npc_list[i].send_to(target_pos, false)
 
 	# Elimina
 	await get_tree().create_timer(10).timeout
