@@ -41,7 +41,7 @@ func _ready() -> void:
 
 ## Saca a un npc de la fila
 func pop_npc() -> void:
-	if npc_count == 0: return
+	if npc_list.is_empty(): return
 
 	var front: NPCCharacter = npc_list.pop_front()
 	front.send_to(to_global(Vector2.LEFT * WALK_DISTANCE), false)
