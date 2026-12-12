@@ -40,7 +40,7 @@ func _keys_equal(left, right) -> bool:
 	return left == right
 
 
-func set(key, value) -> void:
+func set_value(key, value) -> void:
 	var index: int = index(key)
 	var bucket: Array = _buckets[index]
 	for i in range(bucket.size()):
@@ -95,7 +95,7 @@ func size() -> int:
 
 func _resize(new_capacity: int) -> void:
 	# Guardamos el array anterior para vaciar el actual
-	var old_buckets := _buckets
+	var old_buckets := _buckets.duplicate()
 	_buckets = []
 	# Cambiamos el tamaño del array
 	_buckets.resize(new_capacity)
@@ -106,4 +106,4 @@ func _resize(new_capacity: int) -> void:
 	# Reinsertamos los en el array
 	for bucket in old_buckets:
 		for pair in bucket:
-			set(pair.key, pair.value)
+			set_value(pair.key, pair.value)

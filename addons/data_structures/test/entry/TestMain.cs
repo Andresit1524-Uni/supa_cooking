@@ -14,5 +14,6 @@ public partial class TestMain : Node
 		DynamicArrayTest.RunBenchmarks();
 		QueueRuntimeTest.RunBenchmarks();
 		StackRuntimeTest.RunBenchmarks();
+		HashTableRuntimeTest.RunBenchmarks();
 	}
 }
