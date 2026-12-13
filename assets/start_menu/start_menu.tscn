@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bxjh4l6hf7buv"]
+
+[ext_resource type="Texture2D" uid="uid://bf74bv8t8ulcm" path="res://resources/foods/free_pixel_food/apple.png" id="1_p45cr"]
+[ext_resource type="Script" uid="uid://b3u38uhc2o8ko" path="res://assets/start_menu/start_menu.gd" id="1_q4kol"]
+[ext_resource type="PackedScene" uid="uid://1rm6dqv3wcs2" path="res://assets/kitchen/kitchen.tscn" id="2_arwd7"]
+[ext_resource type="FontFile" uid="uid://wdi08sfhcm7u" path="res://assets/fonts/pixelify_sans/pixelify_sans_bold.ttf" id="4_keyty"]
+[ext_resource type="LabelSettings" uid="uid://biok8o4x1ebeu" path="res://assets/start_menu/start_label_settings.tres" id="5_424b7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7rmuo"]
+font = ExtResource("4_keyty")
+font_size = 40
+
+[node name="StartMenu" type="Control" unique_id=2065719578]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q4kol")
+kitchen_scene = ExtResource("2_arwd7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=176528009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23036289, 0.10005877, 0.0045875637, 1)
+
+[node name="Contents" type="HBoxContainer" parent="." unique_id=1320854479]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 258.0
+offset_top = 96.0
+offset_right = -258.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Contents" unique_id=252049937]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_p45cr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Contents" unique_id=2010990418]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+text = "Supa Cooking"
+label_settings = SubResource("LabelSettings_7rmuo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Contents" unique_id=1589943488]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_stretch_ratio = 2.0
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Contents/Buttons" unique_id=1303083204]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Jugar"
+
+[node name="QuitButton" type="Button" parent="Contents/Buttons" unique_id=1948803972]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Salir"
+
+[node name="Credits" type="Label" parent="." unique_id=1133536547]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -122.0
+offset_right = 178.0
+offset_bottom = -10.0
+grow_vertical = 0
+text = "Hayran Andrés López
+Daniel Duran Colorado
+Andres Sierra Pote
+David Muñoz Muñoz
+Jeison Guio Varon"
+label_settings = ExtResource("5_424b7")
+
+[node name="Version" type="Label" parent="." unique_id=1120139490]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -33.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v0.0 - 2026"
+label_settings = ExtResource("5_424b7")

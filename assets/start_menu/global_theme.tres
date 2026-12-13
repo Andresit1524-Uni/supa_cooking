@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://cmgeqy6prg8y8"]
+
+[ext_resource type="FontFile" uid="uid://dygaj28dxika3" path="res://assets/fonts/pixelify_sans/pixelify_sans_regular.ttf" id="1_1j01j"]
+
+[resource]
+default_font = ExtResource("1_1j01j")
+default_font_size = 24
