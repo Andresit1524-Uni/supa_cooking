@@ -1,4 +1,4 @@
-## Wrapper de la máquina de estados que incluye utilidades de [StateGraph]
+## Wrapper de la máquina de estados que incluye utilidades de [Graph]
 class_name CharacterStates extends StateMachine
 
 
