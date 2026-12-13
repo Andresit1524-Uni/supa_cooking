@@ -11,13 +11,13 @@ using Godot;
 /// </remarks>
 namespace DataStructures.Test
 {
-    public class DynamicArrayTest
+    public class DynamicArrayRuntimeTest
     {
         static readonly string outputPath = Path.Combine("test_results", "dynamic_array_benchmarks.csv");
         static readonly int[] dataSizes = [1, 10, 100, 1000, 10000, 100000];
         static readonly Random random = new(42); // Semilla fija para reproducibilidad
 
-        public static void RunBenchmarks()
+        public static async void RunBenchmarks()
         {
             // Calentamiento
             TestAddLast(10);
@@ -25,7 +25,8 @@ namespace DataStructures.Test
             TestRemoveLast(10);
             TestSearch(10);
 
-            Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+            Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
+
             using (StreamWriter writer = new(outputPath))
             {
                 writer.WriteLine("N; AddLast (ns); AddFirst (ns); RemoveLast (ns); Search (ns)");
@@ -52,31 +53,26 @@ namespace DataStructures.Test
 
         private static double TestAddLast(int n)
         {
-            DynamicArray<int> arrayForAdd = [];
+            DynamicArray<int> array = NewPopulate(n);
 
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
-                arrayForAdd.AddLast(i);
+                array.AddLast(i);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / n;
         }
 
         private static double TestSearch(int n)
         {
-            DynamicArray<int> arrayForAdd = [];
-            // Llena el arreglo
-            for (int i = 0; i < n; i++)
-            {
-                arrayForAdd.AddLast(random.Next(0, n));
-            }
+            DynamicArray<int> array = NewPopulate(n);
 
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
-                _ = arrayForAdd.Search(random.Next(0, n));
+                _ = array.Search(random.Next(0, n));
             }
 
             sw.Stop();
@@ -85,17 +81,12 @@ namespace DataStructures.Test
 
         private static double TestRemoveLast(int n)
         {
-            DynamicArray<int> arrayForAdd = [];
-            // Llena el arreglo
-            for (int i = 0; i < n; i++)
-            {
-                arrayForAdd.AddLast(i);
-            }
+            DynamicArray<int> array = NewPopulate(n);
 
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
-                arrayForAdd.RemoveLast();
+                _ = array.RemoveLast();
             }
 
             sw.Stop();
@@ -104,16 +95,30 @@ namespace DataStructures.Test
 
         private static double TestAddFirst(int n)
         {
-            DynamicArray<int> arrayForAddFirst = [];
+            DynamicArray<int> array = [];
 
             Stopwatch sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
-                arrayForAddFirst.AddFirst(i);
+                array.AddFirst(i);
             }
 
             sw.Stop();
             return sw.Elapsed.TotalNanoseconds / n;
+        }
+
+        // Auxiliar: obtiene un arreglo dinámico llenado de manera aleatoria
+        private static DynamicArray<int> NewPopulate(int n)
+        {
+            DynamicArray<int> array = [];
+
+            // Llena el arreglo
+            for (int i = 0; i < n; i++)
+            {
+                array.AddLast(random.Next(0, n));
+            }
+
+            return array;
         }
     }
 }

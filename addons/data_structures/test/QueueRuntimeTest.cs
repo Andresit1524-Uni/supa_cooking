@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using System.IO;
 using Godot;
@@ -14,15 +15,16 @@ namespace DataStructures.Test
     {
         static readonly string outputPath = Path.Combine("test_results", "queue_benchmarks.csv");
         static readonly int[] dataSizes = [1, 10, 100, 1000, 10000, 100000];
+        static readonly Random random = new(42); // Semilla fija para reproducibilidad
 
-        public static void RunBenchmarks()
+        public static async void RunBenchmarks()
         {
             // Calentamiento
             TestEnqueue(10);
             TestPeek(10);
             TestDequeue(10);
 
-            Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+            Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
             using (StreamWriter writer = new(outputPath))
             {
@@ -48,28 +50,24 @@ namespace DataStructures.Test
 
         private static double TestEnqueue(int n)
         {
-            Queue<int> queue = new();
+            Queue<int> queue = [];
 
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
                 queue.Enqueue(i);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / n;
         }
 
         private static double TestPeek(int n)
         {
-            Queue<int> queue = new();
-            for (int i = 0; i < n; i++)
-            {
-                queue.Enqueue(i);
-            }
+            Queue<int> queue = NewPopulate(n);
 
             int dummySum = 0;
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
                 dummySum += queue.Peek();
@@ -77,25 +75,35 @@ namespace DataStructures.Test
 
             sw.Stop();
             _ = dummySum;
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / n;
         }
 
         private static double TestDequeue(int n)
         {
-            Queue<int> queue = new();
-            for (int i = 0; i < n; i++)
-            {
-                queue.Enqueue(i);
-            }
+            Queue<int> queue = NewPopulate(n);
 
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
                 queue.Dequeue();
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / n;
+        }
+
+        // Auxiliar: genera una cola llenada con valores aleatorios
+        private static Queue<int> NewPopulate(int n)
+        {
+            Queue<int> queue = [];
+
+            // Llena la pila
+            for (int i = 0; i < n; i++)
+            {
+                queue.Enqueue(random.Next(0, n));
+            }
+
+            return queue;
         }
     }
 }

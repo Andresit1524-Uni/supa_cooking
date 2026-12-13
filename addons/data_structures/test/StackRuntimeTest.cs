@@ -1,10 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using Godot;
 
 /// <summary>
-/// Prueba de tiempos de ejecución para stack genérico que usa un DynamicArray. 
+/// Prueba de tiempos de ejecución para stack genérico que usa un DynamicArray.
 /// </summary>
 /// <remarks>
 /// Creado por Andres Sierra. Corregido por Andrés López
@@ -15,15 +16,16 @@ namespace DataStructures.Test
     {
         static readonly string outputPath = Path.Combine("test_results", "stack_benchmarks.csv");
         static readonly int[] dataSizes = [1, 10, 100, 1000, 10000, 100000];
+        static readonly Random random = new(42); // Semilla fija para reproducibilidad
 
-        public static void RunBenchmarks()
+        public static async void RunBenchmarks()
         {
             // Calentamiento
             TestPush(10);
             TestPeek(10);
             TestPop(10);
 
-            Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+            Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
             using (StreamWriter writer = new(outputPath))
             {
@@ -49,28 +51,24 @@ namespace DataStructures.Test
 
         private static double TestPush(int n)
         {
-            Stack<int> stack = new();
+            Stack<int> stack = [];
 
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
                 stack.Push(i);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / n;
         }
 
         private static double TestPeek(int n)
         {
-            Stack<int> stack = new();
-            for (int i = 0; i < n; i++)
-            {
-                stack.Push(i);
-            }
+            Stack<int> stack = NewPopulate(n);
 
             int dummySum = 0;
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
                 dummySum += stack.Peek();
@@ -78,25 +76,33 @@ namespace DataStructures.Test
 
             sw.Stop();
             _ = dummySum;
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / n;
         }
 
         private static double TestPop(int n)
         {
-            Stack<int> stack = new();
-            for (int i = 0; i < n; i++)
-            {
-                stack.Push(i);
-            }
+            Stack<int> stack = NewPopulate(n);
 
-            Stopwatch sw = Stopwatch.StartNew();
+            var sw = Stopwatch.StartNew();
             for (int i = 0; i < n; i++)
             {
-                stack.Pop();
+                _ = stack.Pop();
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / n;
+        }
+
+        // Auxiliar: genera una pila llenada con valores aleatorios
+        private static Stack<int> NewPopulate(int n)
+        {
+            Stack<int> stack = [];
+            for (int i = 0; i < n; i++)
+            {
+                stack.Push(random.Next(0, n));
+            }
+
+            return stack;
         }
     }
 }
