@@ -1,5 +1,5 @@
-using Godot;
 using DataStructures.Test;
+using Godot;
 
 /// <summary>
 /// Orquestador de las pruebas de tiempo de ejecución de las estructuras de datos.
@@ -14,5 +14,6 @@ public partial class TestMain : Node
 		DynamicArrayTest.RunBenchmarks();
 		QueueRuntimeTest.RunBenchmarks();
 		StackRuntimeTest.RunBenchmarks();
+		GraphRuntimeTest.RunBenchmarks();
 	}
 }
