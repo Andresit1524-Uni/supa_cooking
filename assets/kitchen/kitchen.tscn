@@ -7701,6 +7701,7 @@ tile_map_data = PackedByteArray("AAD6/wEAAQAGAA0AAAD6/wIAAQAGAA4AAAD6/wAAAQAGAA0
 tile_set = SubResource("TileSet_v2ov2")
 
 [node name="Character" parent="." unique_id=241359676 instance=ExtResource("3_k5vxi")]
+unique_name_in_owner = true
 scale = Vector2(2, 2)
 
 [node name="Camera2D" type="Camera2D" parent="Character" unique_id=565813758]
@@ -7720,6 +7721,7 @@ tile_set = SubResource("TileSet_n0nhn")
 script = ExtResource("4_8kant")
 
 [node name="plate_cupboard" type="Area2D" parent="interactuables" unique_id=1575549103]
+unique_name_in_owner = true
 position = Vector2(-2, -1)
 collision_layer = 2
 collision_mask = 2
@@ -7729,6 +7731,7 @@ position = Vector2(-176, -4.5)
 shape = SubResource("RectangleShape2D_udpb8")
 
 [node name="oven" type="Area2D" parent="interactuables" unique_id=1382455811]
+unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 2
 
@@ -7742,6 +7745,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_6mq0e")
 
 [node name="microwave" type="Area2D" parent="interactuables" unique_id=968449754]
+unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 2
 
@@ -7755,6 +7759,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_6mq0e")
 
 [node name="stove" type="Area2D" parent="interactuables" unique_id=1061745717]
+unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 2
 
@@ -7768,6 +7773,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_6mq0e")
 
 [node name="food_cupboard" type="Area2D" parent="interactuables" unique_id=283593522]
+unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 2
 
@@ -7776,15 +7782,16 @@ position = Vector2(176.28125, -3.59375)
 shape = SubResource("RectangleShape2D_n0nhn")
 
 [node name="queue" type="Area2D" parent="interactuables" unique_id=1865014162]
+unique_name_in_owner = true
+position = Vector2(0, 140)
 collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactuables/queue" unique_id=1350279746]
-position = Vector2(1, 144)
 shape = SubResource("RectangleShape2D_tswlq")
 
 [node name="NpcQueue" parent="interactuables/queue" unique_id=1605309119 instance=ExtResource("10_nb2ra")]
-position = Vector2(-2, 154)
+unique_name_in_owner = true
 scale = Vector2(2, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1537828046]
@@ -7797,6 +7804,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+metadata/_edit_lock_ = true
 
 [node name="InventoryBar" parent="CanvasLayer/UI" unique_id=1841902702 instance=ExtResource("6_k5vxi")]
 unique_name_in_owner = true

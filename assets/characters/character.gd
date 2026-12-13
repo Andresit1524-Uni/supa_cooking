@@ -46,7 +46,6 @@ const Directions = {
 @onready var states: StateMachine = $States
 
 
-
 ## Dirección en la que apunta el personaje, para sus animaciones
 var facing_direction: StringName = Directions.FRONT
 ## ! Debug: Tween para el color del raycast

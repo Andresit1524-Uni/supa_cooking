@@ -1,6 +1,8 @@
 # Inventario
 El inventario en Supa Cooking se estructura con las siguientes clases. Usaremos anotaciones para autoloads o clases de Godot que heredan. Si no tienen anotaciones, heredan de `Node` o `RefCounted`.
 
+<!-- TODO: pendiente la integración real entre TileBars e inventarios -->
+
 ```mermaid
 classDiagram
 direction LR

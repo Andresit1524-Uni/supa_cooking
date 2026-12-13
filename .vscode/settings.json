@@ -1,5 +1,12 @@
 {
-    "editor.insertSpaces": false,
+    // GDScript
+    "[gdscript]": {
+        "editor.insertSpaces": false,
+        "editor.detectIndentation": false,
+        "editor.tabSize": 4
+    },
+    // Resto del editor
+    "editor.insertSpaces": true,
     "editor.detectIndentation": false,
     "editor.tabSize": 4
 }

@@ -1,0 +1,14 @@
+# Detecta archivos de texto automáticamente y normaliza a LF
+* text=auto eol=lf
+
+# Excepciones que requieren CRLF incluso en Linux o macOS
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binarios explícitos para evitar que se toquen por error
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.psd bynary

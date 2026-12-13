@@ -2,7 +2,6 @@
 
 [ext_resource type="SpriteFrames" uid="uid://b3hopty65wxmd" path="res://assets/characters/sprite_frames/raccoon_frames.tres" id="1_odcv2"]
 [ext_resource type="Script" uid="uid://bmwsqkgtyl6id" path="res://assets/characters/character.gd" id="1_yufif"]
-[ext_resource type="Script" uid="uid://bxs53es51hc4u" path="res://addons/state_machine/state_machine.gd" id="2_l3hlb"]
 [ext_resource type="SpriteFrames" uid="uid://chb84aqwcb1w8" path="res://assets/characters/sprite_frames/bird_blue_frames.tres" id="2_yufif"]
 [ext_resource type="SpriteFrames" uid="uid://bijpd1k0wopwk" path="res://assets/characters/sprite_frames/bird_white_frames.tres" id="3_tc538"]
 [ext_resource type="Script" uid="uid://vjxc8slu31e3" path="res://assets/characters/states/idle.gd" id="3_xgakl"]
@@ -11,6 +10,7 @@
 [ext_resource type="SpriteFrames" uid="uid://diwd53l7yelhp" path="res://assets/characters/sprite_frames/cat_gray_frames.tres" id="5_tac7r"]
 [ext_resource type="SpriteFrames" uid="uid://3mn1cdg862ux" path="res://assets/characters/sprite_frames/fox_frames.tres" id="6_1brio"]
 [ext_resource type="Script" uid="uid://dfd4fxstpt1f1" path="res://assets/characters/states/stop.gd" id="6_aqda1"]
+[ext_resource type="Script" uid="uid://briqm3gwp0mua" path="res://assets/characters/character_states.gd" id="8_tc538"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t44h5"]
 radius = 5.0
@@ -44,7 +44,12 @@ collide_with_areas = true
 collide_with_bodies = false
 
 [node name="States" type="Node" parent="." unique_id=2003824761 node_paths=PackedStringArray("controlled_node", "default_state")]
-script = ExtResource("2_l3hlb")
+script = ExtResource("8_tc538")
+states_trans = Dictionary[Script, Array]({
+ExtResource("3_xgakl"): [ExtResource("6_aqda1"), ExtResource("4_w4adg")],
+ExtResource("6_aqda1"): [ExtResource("3_xgakl")],
+ExtResource("4_w4adg"): [ExtResource("3_xgakl"), ExtResource("6_aqda1")]
+})
 controlled_node = NodePath("..")
 default_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://bxs53es51hc4u"
