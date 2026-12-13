@@ -19,6 +19,7 @@ var actual_dish: int:
 		if actual_dish_label:
 			actual_dish_label.text = ("Plato actual: " + str(Food.Items.find_key(actual_dish)))
 
+var npc_count: int
 
 
 func _ready() -> void:
@@ -31,19 +32,26 @@ func _ready() -> void:
 	fridge_bar.update_bar(Food.Items.SAUSAGE, 30)
 	interactuables.npc_out.connect(_on_npc_out.bind())
 	actual_dish = level_recipes.pick_random()
+	npc_count = npc_queue.npc_count
 
 func _process(_delta: float) -> void:
 	if not timer.is_stopped():
 		timer_label.text = "Tiempo restante: " + "%d" % timer.time_left
+	if npc_count == 0:
+		timer.stop()
+		timer_label.text = "Clientes atendidos"
+		actual_dish_label.text = "Juego completado"
 
 
 func _on_timer_timeout() -> void:
 	actual_dish = level_recipes.pick_random()
 	npc_queue.pop_npc()
+	npc_count -= 1
 	timer.start(randi_range(20, 40))
 
 
 func _on_npc_out():
+	npc_count -= 1
 	actual_dish = level_recipes.pick_random()
 	timer.start(randi_range(20, 30))
 	return

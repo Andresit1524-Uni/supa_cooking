@@ -7823,6 +7823,7 @@ shape = SubResource("RectangleShape2D_tswlq")
 [node name="NpcQueue" parent="interactuables/queue" unique_id=1605309119 instance=ExtResource("10_nb2ra")]
 unique_name_in_owner = true
 scale = Vector2(2, 2)
+npc_count = 10
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1537828046]
 

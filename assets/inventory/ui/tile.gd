@@ -42,4 +42,4 @@ func _update_label() -> void:
 ## Coloca el sprite del alimento dado
 func _set_sprite(new_ingredient: Food.Items) -> void:
 	if not food_sprites: return
-	icon = food_sprites.ingredient_sprites.get(new_ingredient)
+	icon = food_sprites.food_sprites.get(new_ingredient)
