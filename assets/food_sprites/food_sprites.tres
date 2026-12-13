@@ -12,16 +12,14 @@
 
 [resource]
 script = ExtResource("1_abetj")
-ingredient_sprites = Dictionary[int, Texture2D]({
+food_sprites = Dictionary[int, Texture2D]({
 1: ExtResource("1_l2pnn"),
 2: ExtResource("2_cmvmw"),
 3: ExtResource("4_3jsbi"),
 4: ExtResource("3_bp78a"),
-5: ExtResource("8_bpf5x")
-})
-dish_sprites = Dictionary[int, Texture2D]({
-1: ExtResource("1_tp661"),
-2: ExtResource("2_8bifw"),
-3: ExtResource("3_g3eqj")
+5: ExtResource("8_bpf5x"),
+6: ExtResource("1_tp661"),
+7: ExtResource("2_8bifw"),
+8: ExtResource("3_g3eqj")
 })
 metadata/_custom_type_script = "uid://be5qfg6d7mfb0"
