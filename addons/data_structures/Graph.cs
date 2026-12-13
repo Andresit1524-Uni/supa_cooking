@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using Godot;
+using Godot.Collections;
 
 namespace DataStructures;
 
@@ -13,7 +13,13 @@ namespace DataStructures;
 public partial class Graph : RefCounted
 {
 	// Lista de adyacencia
-	public Dictionary<Variant, List<Variant>> adyacencyList = [];
+	public Dictionary<Variant, Array> adyacencyList = [];
+
+	// Asigna la lista de adyacencia
+	public void SetAdyacencyList(Dictionary<Variant, Array> adyacencyList)
+	{
+		this.adyacencyList = adyacencyList;
+	}
 
 	// Valida si existe la arista/transición dada
 	public bool IsEdge(Variant start, Variant end)
@@ -22,9 +28,9 @@ public partial class Graph : RefCounted
 	}
 
 	// Lista todas las aristas
-	public Godot.Collections.Array<Edge> GetAllEdges()
+	public Array<Edge> GetAllEdges()
 	{
-		var edges = new Godot.Collections.Array<Edge>();
+		var edges = new Array<Edge>();
 		foreach (Variant start in adyacencyList.Keys)
 		{
 			foreach (Variant end in adyacencyList[start])
@@ -37,9 +43,9 @@ public partial class Graph : RefCounted
 	}
 
 	// Obtiene todos los nodos vecinos de un nodo dado (de manera ingenua para evaluar complejidad)
-	public Godot.Collections.Array GetNeighbors(Variant start)
+	public Array GetNeighbors(Variant start)
 	{
-		var neighbors = new Godot.Collections.Array();
+		var neighbors = new Array();
 		foreach (Variant end in adyacencyList[start])
 		{
 			neighbors.Add(end);
