@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using Godot;
@@ -15,17 +16,17 @@ namespace DataStructures.Test
     {
         static readonly string outputPath = Path.Combine("test_results", "graph_benchmarks.csv");
         static readonly int[] dataSizes = [1, 10, 100, 1000, 10000, 100000]; // Tamaños de grafo (solo en nodos)
-        static readonly double density = 0.5; // Proporción de aristas respecto al total (densidad)
-                                              // TODO: evaluar si este enfoque de densidad es adecuado
+        static readonly int repetitions = 100;
+        static readonly double density = 0.5; // Proporción de aristas respecto al los nodos (densidad lineal)
         static readonly Random random = new(42); // Semilla fija para reproducibilidad
 
 
         public static async void RunBenchmarks()
         {
             // Calentamiento
-            TestIsEdge(10);
-            TestGetAllEdges(10);
-            TestGetNeighbors(10);
+            TestIsEdge(100);
+            TestGetAllEdges(100);
+            TestGetNeighbors(100);
 
             Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
@@ -43,7 +44,7 @@ namespace DataStructures.Test
                     // 3. Prueba GetNeighbors - O(deg)
                     double getNeighborsTime = TestGetNeighbors(n);
 
-                    writer.WriteLine($"{n}; {n * n * density}; {isEdgeTime:F0}; {getAllEdgesTime:F0}; {getNeighborsTime:F0}");
+                    writer.WriteLine($"{n}; {(int)(n * density)}; {isEdgeTime:F0}; {getAllEdgesTime:F0}; {getNeighborsTime:F0}");
                     GD.Print($"[Graph] Completado N = {n}");
                 }
 
@@ -55,54 +56,66 @@ namespace DataStructures.Test
         {
             Graph graph = NewPopulate(n);
 
-            var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            // Pares a consultar, generados fuera del cronómetro
+            int[] starts = new int[repetitions];
+            int[] ends = new int[repetitions];
+            for (int i = 0; i < repetitions; i++)
             {
-                int a = random.Next(0, n);
-                int b = random.Next(0, n);
+                starts[i] = random.Next(0, n);
+                ends[i] = random.Next(0, n);
+            }
 
-                _ = graph.IsEdge(a, b);
+            var sw = Stopwatch.StartNew();
+            for (int i = 0; i < repetitions; i++)
+            {
+                _ = graph.IsEdge(starts[i], ends[i]);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestGetAllEdges(int n)
         {
-            // TODO: validar que esta estructura de test es adecuada
-            double total = 0;
-            for (int i = 0; i < n; i++)
+            Graph graph = NewPopulate(n);
+
+            var sw = Stopwatch.StartNew();
+            for (int i = 0; i < repetitions; i++)
             {
-                Graph graph = NewPopulate(n);
-
-                var sw = Stopwatch.StartNew();
                 _ = graph.GetAllEdges();
-                sw.Stop();
-
-                total += sw.Elapsed.TotalNanoseconds;
             }
 
-            return total / n; // Promedio
+            sw.Stop();
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestGetNeighbors(int n)
         {
             Graph graph = NewPopulate(n);
 
-            var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            // Nodos a consultar, generados fuera del cronómetro
+            int[] nodes = new int[repetitions];
+            for (int i = 0; i < repetitions; i++)
             {
-                _ = graph.GetNeighbors(random.Next(0, n));
+                nodes[i] = random.Next(0, n);
+            }
+
+            var sw = Stopwatch.StartNew();
+            for (int i = 0; i < repetitions; i++)
+            {
+                _ = graph.GetNeighbors(nodes[i]);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n; // Promedio
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         // Auxiliar: obtiene un grafo de estado llenado de manera aleatoria
         private static Graph NewPopulate(int n)
         {
+            long edges = (long)(n * density);
+            if (edges > (long)n * n) edges = n * n; // Evita bucles infinitos
+
             Graph graph = new();
 
             // Nodos
@@ -112,19 +125,15 @@ namespace DataStructures.Test
             }
 
             // Aristas al azar
-            for (int i = 0; i < n * density; i++)
+            var used = new HashSet<long>();
+            while (used.Count < edges)
             {
                 int a = random.Next(0, n);
                 int b = random.Next(0, n);
 
-                // Se devuelve si la arista ya está
-                if (graph.adyacencyList[a].Contains(b))
-                {
-                    i--;
-                    continue;
-                }
-
-                graph.adyacencyList[a].Add(b);
+                // Usa un ID lineal (an + b) para identificar duplicados
+                if (used.Add((long)a * n + b))
+                    graph.adyacencyList[a].Add(b);
             }
 
             return graph;

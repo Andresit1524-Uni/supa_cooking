@@ -15,15 +15,16 @@ namespace DataStructures.Test
     {
         static readonly string outputPath = Path.Combine("test_results", "dynamic_array_benchmarks.csv");
         static readonly int[] dataSizes = [1, 10, 100, 1000, 10000, 100000];
+        static readonly int repetitions = 500;
         static readonly Random random = new(42); // Semilla fija para reproducibilidad
 
         public static async void RunBenchmarks()
         {
             // Calentamiento
-            TestAddLast(10);
-            TestAddFirst(10);
-            TestRemoveLast(10);
-            TestSearch(10);
+            TestAddLast(100);
+            TestAddFirst(100);
+            TestRemoveLast(100);
+            TestSearch(100);
 
             Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
@@ -56,55 +57,63 @@ namespace DataStructures.Test
             DynamicArray<int> array = NewPopulate(n);
 
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < repetitions; i++)
             {
                 array.AddLast(i);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestSearch(int n)
         {
             DynamicArray<int> array = NewPopulate(n);
 
-            var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            // Índices a buscar, fuera del cronómetro
+            int[] ids = new int[repetitions];
+            for (int i = 0; i < repetitions; i++)
             {
-                _ = array.Search(random.Next(0, n));
+                ids[i] = random.Next(0, n);
+            }
+
+            var sw = Stopwatch.StartNew();
+            for (int i = 0; i < repetitions; i++)
+            {
+                _ = array.Search(ids[i]);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestRemoveLast(int n)
         {
             DynamicArray<int> array = NewPopulate(n);
+            int r = Math.Min(n, repetitions); // Evita underflow
 
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < r; i++)
             {
                 _ = array.RemoveLast();
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / r;
         }
 
         private static double TestAddFirst(int n)
         {
-            DynamicArray<int> array = [];
+            DynamicArray<int> array = NewPopulate(n);
 
             Stopwatch sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < repetitions; i++)
             {
                 array.AddFirst(i);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         // Auxiliar: obtiene un arreglo dinámico llenado de manera aleatoria

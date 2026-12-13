@@ -38,7 +38,7 @@ public partial class TestMain : Node
 
         // Ajusta la interfaz
         startButton.Disabled = true;
-        titleLabel.Text = "Test iniciado. Espera a que terminen";
+        titleLabel.Text = "Tests iniciados. Espera a que terminen";
         statusLabel.Text = "";
 
         // Lista de tareas con su nombre

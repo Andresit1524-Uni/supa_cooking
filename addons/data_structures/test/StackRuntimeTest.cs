@@ -16,14 +16,15 @@ namespace DataStructures.Test
     {
         static readonly string outputPath = Path.Combine("test_results", "stack_benchmarks.csv");
         static readonly int[] dataSizes = [1, 10, 100, 1000, 10000, 100000];
+        static readonly int repetitions = 500;
         static readonly Random random = new(42); // Semilla fija para reproducibilidad
 
         public static async void RunBenchmarks()
         {
             // Calentamiento
-            TestPush(10);
-            TestPeek(10);
-            TestPop(10);
+            TestPush(100);
+            TestPeek(100);
+            TestPop(100);
 
             Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
@@ -51,16 +52,16 @@ namespace DataStructures.Test
 
         private static double TestPush(int n)
         {
-            Stack<int> stack = [];
+            Stack<int> stack = NewPopulate(n);
 
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < repetitions; i++)
             {
                 stack.Push(i);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestPeek(int n)
@@ -69,28 +70,29 @@ namespace DataStructures.Test
 
             int dummySum = 0;
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < repetitions; i++)
             {
                 dummySum += stack.Peek();
             }
 
             sw.Stop();
             _ = dummySum;
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestPop(int n)
         {
             Stack<int> stack = NewPopulate(n);
+            int reps = Math.Min(n, repetitions); // Evita underflow
 
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < reps; i++)
             {
                 _ = stack.Pop();
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / reps;
         }
 
         // Auxiliar: genera una pila llenada con valores aleatorios

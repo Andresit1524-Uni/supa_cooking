@@ -15,14 +15,15 @@ namespace DataStructures.Test
     {
         static readonly string outputPath = Path.Combine("test_results", "queue_benchmarks.csv");
         static readonly int[] dataSizes = [1, 10, 100, 1000, 10000, 100000];
+        static readonly int repetitions = 500;
         static readonly Random random = new(42); // Semilla fija para reproducibilidad
 
         public static async void RunBenchmarks()
         {
             // Calentamiento
-            TestEnqueue(10);
-            TestPeek(10);
-            TestDequeue(10);
+            TestEnqueue(100);
+            TestPeek(100);
+            TestDequeue(100);
 
             Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
@@ -50,16 +51,16 @@ namespace DataStructures.Test
 
         private static double TestEnqueue(int n)
         {
-            Queue<int> queue = [];
+            Queue<int> queue = NewPopulate(n);
 
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < repetitions; i++)
             {
                 queue.Enqueue(i);
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestPeek(int n)
@@ -68,28 +69,29 @@ namespace DataStructures.Test
 
             int dummySum = 0;
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < repetitions; i++)
             {
                 dummySum += queue.Peek();
             }
 
             sw.Stop();
             _ = dummySum;
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / repetitions;
         }
 
         private static double TestDequeue(int n)
         {
             Queue<int> queue = NewPopulate(n);
+            int reps = Math.Min(n, repetitions); // Evita underflow
 
             var sw = Stopwatch.StartNew();
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < reps; i++)
             {
                 queue.Dequeue();
             }
 
             sw.Stop();
-            return sw.Elapsed.TotalNanoseconds / n;
+            return sw.Elapsed.TotalNanoseconds / reps;
         }
 
         // Auxiliar: genera una cola llenada con valores aleatorios

@@ -9,7 +9,7 @@ font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_ugijg"]
 font = ExtResource("2_ynfbw")
-font_size = 20
+font_size = 24
 
 [node name="TestMain" type="Control" unique_id=1112956518]
 layout_mode = 3
