@@ -12,8 +12,10 @@ config_version=5
 
 config/name="Supa' Cooking"
 config/version="v0.1"
-run/main_scene="uid://1rm6dqv3wcs2"
+run/main_scene="uid://bxjh4l6hf7buv"
 config/features=PackedStringArray("4.7", "C#")
+config/icon="uid://cypvlmhms8ahi"
+config/windows_native_icon="res://icon.ico"
 
 [autoload]
 
@@ -37,6 +39,10 @@ folder_colors={
 "res://autoload/": "blue",
 "res://resources/": "pink"
 }
+
+[gui]
+
+theme/custom="uid://cmgeqy6prg8y8"
 
 [input]
 
