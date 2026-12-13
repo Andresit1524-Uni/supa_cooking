@@ -42,7 +42,7 @@ func _keys_equal(left, right) -> bool:
 
 func set_value(key, value) -> void:
 	var index: int = index(key)
-	var bucket: Array = _buckets[index]
+	var bucket: Array[Entry] = _buckets[index]
 	for i in range(bucket.size()):
 		if _keys_equal(bucket[i].key, key):
 			bucket[i].value = value
