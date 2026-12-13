@@ -21,9 +21,9 @@ class_name TileBar extends GridContainer
 
 
 func _ready() -> void:
-	connect_pressed()
 	for child: Tile in get_children():
 		child.food_sprites = food_sprites
+	connect_pressed()
 
 
 ## Actualiza la capacidad de casillas y retorna si hubo cambios
@@ -39,6 +39,7 @@ func _set_capacity() -> bool:
 		for i in diff:
 			var new_tile: Tile = tile_scene.instantiate()
 			new_tile.food_sprites = food_sprites
+			new_tile.pressed.connect(_on_child_pressed.bind(new_tile))
 			add_child(new_tile)
 		return true
 
@@ -136,3 +137,7 @@ func _transfer_data(ingredient: Food.Items, tilebar: TileBar) -> void:
 		return
 	if tilebar.update_bar(ingredient, 1):
 		update_bar(ingredient, -1)
+
+
+func get_tilebar_objects():
+	return bar_objects
