@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://bmqq62vmgmkrn"]
 
 [ext_resource type="Script" uid="uid://csyshxqn8tgu0" path="res://addons/data_structures/test/entry/TestMain.cs" id="1_kk4u3"]
+[ext_resource type="FontFile" uid="uid://486k6huolkij" path="res://assets/fonts/silom.ttf" id="2_ynfbw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kqacf"]
+font = ExtResource("2_ynfbw")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_ugijg"]
+font = ExtResource("2_ynfbw")
+font_size = 24
 
 [node name="TestMain" type="Control" unique_id=1112956518]
 layout_mode = 3
@@ -11,18 +20,59 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kk4u3")
 
-[node name="Label" type="Label" parent="." unique_id=1329827315]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2064180053]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09883267, 0.09883267, 0.09883267, 1)
+
+[node name="Contents" type="HBoxContainer" parent="." unique_id=1147732170]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -392.0
+offset_top = -220.0
+offset_right = 392.0
+offset_bottom = 220.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
+
+[node name="Info" type="VBoxContainer" parent="Contents" unique_id=1354854238]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 13
+
+[node name="Title" type="Label" parent="Contents/Info" unique_id=1329827315]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
 size_flags_horizontal = 4
 text = "Ejecuta esta escena con F6 para iniciar los benchmarks"
+label_settings = SubResource("LabelSettings_kqacf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="Contents/Info" unique_id=464226725]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Verás el estado acá"
+label_settings = SubResource("LabelSettings_ugijg")
+
+[node name="Start" type="Button" parent="Contents" unique_id=1766572998]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_ynfbw")
+theme_override_font_sizes/font_size = 24
+text = "Arrancar tests"
+
+[connection signal="pressed" from="Contents/Start" to="." method="RunAll"]

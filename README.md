@@ -11,6 +11,11 @@ Este es nuestro proyecto final para estructuras de datos 2026-2: Un juego de coc
 > - Jeison Steven Guio (@Steykwo)
 > - David Muñoz Muñoz (@Dsmm06)
 
+## Como ejecutar
+1. Instala las plantillas de exportación de Godot para la versión 4.7.2. En la sección `Editor -> Administrar plantillas de exportación` en el editor puedes descargar las del sistema operativo que necesites
+2. Cuando las instales, en `Proyecto -> Exportar -> Exportar todo -> Modo de publicación` obtendrás los ejecutables, en la carpeta `.builds/`
+3. Los tests están en la escena `addons/data_structures/test/entry` y solo se pueden ejecutar en el editor
+
 ## Uso de lenguajes
 Este proyecto usa **Godot 4.7.2 versión .NET** y **.NET 10**. C# será para:
 
