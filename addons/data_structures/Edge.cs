@@ -9,10 +9,10 @@ using Godot;
 [GlobalClass]
 public partial class Edge : RefCounted
 {
-	Script start;
-	Script end;
+	Variant start;
+	Variant end;
 
-	public Edge(Script start, Script end)
+	public Edge(Variant start, Variant end)
 	{
 		this.start = start;
 		this.end = end;
