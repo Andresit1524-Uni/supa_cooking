@@ -6,6 +6,18 @@ class_name Kitchen extends Node2D
 @onready var store1_bar: TileBar = %store1Bar
 @onready var store2_bar: TileBar = %store2Bar
 @onready var fridge_bar: TileBar = %fridgeBar
+@onready var level_recipes: Array = [Food.Items.HOTDOG, Food.Items.SANDWICH, Food.Items.STEAK]
+@onready var actual_dish_label: Label = %actual_dish_label
+@onready var timer_label: Label = %Timer_label
+@onready var timer: Timer = %Timer
+@onready var npc_queue: NPCQueue = %NpcQueue
+@onready var interactuables: KitchenInteract = $interactuables
+
+var actual_dish: int:
+	set(value):
+		actual_dish = value
+		if actual_dish_label:
+			actual_dish_label.text = ("Plato actual: " + str(Food.Items.find_key(actual_dish)))
 
 
 
@@ -17,3 +29,22 @@ func _ready() -> void:
 	fridge_bar.update_bar(Food.Items.CHEDDAR, 50)
 	fridge_bar.update_bar(Food.Items.RAW_STEAK, 25)
 	fridge_bar.update_bar(Food.Items.SAUSAGE, 30)
+	interactuables.npc_out.connect(_on_npc_out.bind())
+	actual_dish = level_recipes.pick_random()
+
+func _process(_delta: float) -> void:
+	if not timer.is_stopped():
+		timer_label.text = "Tiempo restante: " + "%d" % timer.time_left
+
+
+func _on_timer_timeout() -> void:
+	actual_dish = level_recipes.pick_random()
+	npc_queue.pop_npc()
+	timer.start(randi_range(20, 40))
+
+
+func _on_npc_out():
+	actual_dish = level_recipes.pick_random()
+	timer.start(randi_range(20, 30))
+	return
+	

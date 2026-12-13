@@ -16,6 +16,8 @@ class_name KitchenInteract extends Node2D
 @onready var is_cooking: bool = false
 @onready var is_interacting: bool = false
 @onready var inventory: Dictionary
+var actual_dish: int
+signal npc_out
 # Le da las areas2d de la escena para compararlas con lo que colisione
 # el raycast
 @onready var fcupboard: Area2D = %food_cupboard
@@ -27,6 +29,7 @@ class_name KitchenInteract extends Node2D
 @onready var store1: Area2D = %store1
 @onready var store2: Area2D = %store2
 @onready var fridge: Area2D = %fridge
+@onready var kitchen: Kitchen = $".."
 
 
 func _ready() -> void:
@@ -39,7 +42,8 @@ func _ready() -> void:
 	stove.visible = false
 	
 	fcupboard_bar.change_transparency(true)
-
+	
+	
 
 # Maneja la interacción con los objetos de la cocina
 func _on_object_interact(object: CollisionObject2D) -> void:
@@ -96,7 +100,16 @@ func _on_object_interact(object: CollisionObject2D) -> void:
 			await get_tree().create_timer(0,5).timeout
 			player.stop_interact()
 		queue:
-			return
+			actual_dish = kitchen.actual_dish
+			if inventory.has(actual_dish):
+				npcqueue.pop_npc()
+				npc_out.emit()
+				inventorybar.update_bar(actual_dish, -1)
+				await get_tree().create_timer(0,5).timeout
+				player.stop_interact()
+				return
+			await get_tree().create_timer(0,5).timeout
+			player.stop_interact()
 	return
 
 
