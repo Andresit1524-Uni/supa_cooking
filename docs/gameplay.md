@@ -37,3 +37,26 @@ sequenceDiagram
     Mostrador ->> Lavaplatos: El plato se añade solo al acabarse
     Jugador ->> Lavaplatos: Lava los platos al final del día
 ```
+
+> [!NOTE]
+>
+> Este documento describe el flujo objetivo del juego. Actualmente ya están implementados:
+> - **Inicio:** `StartMenu` con transición a cocina.
+> - **Cocina:** 
+>   - Selección aleatoria de plato
+>   - Temporizador de paciencia por cliente
+>   - Fin de nivel al llegar quedar sin NPCs
+>   - Transferencia entre `InventoryBar` y los armarios e inventarios de la cocinas
+>   - Cocinado con cada electrodoméstico
+>   - Entrega en fila
+> - **Lavaplatos:** escena visual base sin scripts conectados todavía.
+>
+> Además, las recetas en `FoodRecipes` usan un `Dictionary` (`FoodRecipes.recipes`) y aún no un árbol de recetas.
+
+<!-- TODO:
+- Reemplazar las recetas fijas de kitchen_interact.gd por consultas a FoodRecipes y añadir armado paso a paso por capas (DataStructures.Stack<T>).
+- Conectar NPCQueue (actualmente Array[NPCCharacter]) con DataStructures.Queue<T> y asociar el pedido a cada NPC en la cola.
+- Definir escenas/límites separados para bodega (5 stacks) vs cocina (1 stack), ya que hoy store1, store2 y fridge operan dentro de kitchen.tscn.
+- Añadir transición hacia assets/laundry/laundry.tscn al finalizar la jornada, junto con la lógica de pilas (dirty_dishes / clean_dishes) y temporizador de lavado.
+- Revisar los temporizadores create_timer(0,5) en kitchen_interact.gd (coma en lugar de 0.5).
+-->

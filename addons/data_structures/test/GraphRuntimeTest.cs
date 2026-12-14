@@ -37,9 +37,9 @@ namespace DataStructures.Test
 
                 foreach (int n in dataSizes)
                 {
-                    // 1. Prueba IsEdge - O(E)
+                    // 1. Prueba IsEdge - O(deg)
                     double isEdgeTime = TestIsEdge(n);
-                    // 2. Prueba GetAllEdges - O(E)
+                    // 2. Prueba GetAllEdges - O(V + E)
                     double getAllEdgesTime = TestGetAllEdges(n);
                     // 3. Prueba GetNeighbors - O(deg)
                     double getNeighborsTime = TestGetNeighbors(n);

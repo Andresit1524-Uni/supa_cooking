@@ -1,0 +1,69 @@
+flowchart LR
+    Core["Configuración y señales"]
+
+    subgraph Game ["Juego (assets/)"]
+        direction LR
+
+        subgraph Scenes ["Escenas"]
+            direction TB
+            Start["Menú inicial"]
+            Kitchen["Cocina"]
+            Laundry["Lavaplatos"]
+        end
+
+        subgraph Uses ["Usos en el juego"]
+            direction TB
+            States["Estados del personaje"]
+            Orders["Cola de clientes y pedidos"]
+            Dishes["Armado y lavado de platos"]
+            Inventory["Inventario y almacenes"]
+            Recipes["Recetas y datos"]
+            Media["Sprites y fuentes"]
+        end
+    end
+
+    subgraph Addons ["Plugins y estructuras (addons/)"]
+        direction TB
+        FSM["Máquina de estados"]
+        Graph["Grafo"]
+        Queue["Cola circular"]
+        DynArr["Arreglo dinámico"]
+        Stack["Pila"]
+        Hash["Tabla hash"]
+    end
+
+    subgraph Support ["Pruebas y soporte"]
+        direction TB
+        Bench["Pruebas de rendimiento"]
+        CSV["Resultados CSV"]
+        Docs["Documentación e informe"]
+        Raw["Recursos crudos"]
+    end
+
+    Core --> Start
+    Start --> Kitchen
+
+    Kitchen --> States
+    Kitchen --> Orders
+    Kitchen --> Dishes
+    Kitchen --> Inventory
+    Kitchen --> Recipes
+    Laundry --> Dishes
+
+    Inventory --> Media
+    Recipes --> Media
+
+    States --> FSM
+    FSM --> Graph
+    Orders --> Queue
+    Dishes --> Stack
+    Inventory --> Hash
+    Recipes --> Hash
+
+    Queue -. base .-> DynArr
+    Stack -. base .-> DynArr
+
+    Addons --> Bench
+    Bench --> CSV
+    CSV --> Docs
+    Raw -.-> Media
