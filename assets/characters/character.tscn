@@ -45,11 +45,11 @@ collide_with_bodies = false
 
 [node name="States" type="Node" parent="." unique_id=2003824761 node_paths=PackedStringArray("controlled_node", "default_state")]
 script = ExtResource("8_tc538")
-states_trans = Dictionary[Script, Array]({
+states_trans = {
 ExtResource("3_xgakl"): [ExtResource("6_aqda1"), ExtResource("4_w4adg")],
 ExtResource("6_aqda1"): [ExtResource("3_xgakl")],
 ExtResource("4_w4adg"): [ExtResource("3_xgakl"), ExtResource("6_aqda1")]
-})
+}
 controlled_node = NodePath("..")
 default_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://bxs53es51hc4u"
