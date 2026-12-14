@@ -6,17 +6,21 @@ class_name KitchenInteract extends Node2D
 # Le da el jugador al Script para poder acceder a sus funciones y señales
 @onready var player: Character = %Character
 
+# Barras de inventario para realizar transferencias
 @onready var inventorybar: TileBar = %InventoryBar
 @onready var store1_bar: TileBar = %store1Bar
 @onready var store2_bar: TileBar = %store2Bar
 @onready var fridge_bar: TileBar = %fridgeBar
 @onready var fcupboard_bar: TileBar = %fcupboardBar
 
-
+# Variables para determinar el estado del jugador en el flujo de juego
 @onready var is_cooking: bool = false
 @onready var is_interacting: bool = false
-@onready var inventory: Dictionary
+## Variable que guarda el inventario del jugador
+@onready var inventory: HashTable
+## Plato que el cliente pide actualmente
 var actual_dish: int
+## Señal que se emite cuando un cliente recibe un plato y sale de la fila
 signal npc_out
 # Le da las areas2d de la escena para compararlas con lo que colisione
 # el raycast
@@ -40,19 +44,21 @@ func _ready() -> void:
 	oven.visible = false
 	microwave.visible = false
 	stove.visible = false
-	
+	# Cambia la tilebar de la cupborad para que sus tiles sean transparentes
 	fcupboard_bar.change_transparency(true)
 	
 	
 
 # Maneja la interacción con los objetos de la cocina
 func _on_object_interact(object: CollisionObject2D) -> void:
+	# Actualiza la variable inventory con el inventario actual del jugador
 	inventory = inventorybar.get_tilebar_objects()
-	var steak_count = inventory.get(Food.Items.RAW_STEAK, null)
-	var tomato_count = inventory.get(Food.Items.TOMATO, null)
-	var sausage_count = inventory.get(Food.Items.SAUSAGE, null)
-	var bread_count = inventory.get(Food.Items.BREAD, null)
-	var chesse_count = inventory.get(Food.Items.CHEDDAR, null)
+	# Toman la cantidad de ingredientes en el inventario del jugador
+	var steak_count = inventory.get_value(Food.Items.RAW_STEAK)
+	var tomato_count = inventory.get_value(Food.Items.TOMATO)
+	var sausage_count = inventory.get_value(Food.Items.SAUSAGE)
+	var bread_count = inventory.get_value(Food.Items.BREAD)
+	var chesse_count = inventory.get_value(Food.Items.CHEDDAR)
 	match object:
 		store1:
 			store1_bar.visible = true
@@ -70,6 +76,8 @@ func _on_object_interact(object: CollisionObject2D) -> void:
 			is_interacting = true
 			activate_transfer(inventorybar, fcupboard_bar)
 		oven:
+			# Si encuentra que tenemos los ingredientes para cocinar el steak
+			# Lo cocina, nos los quita, y nos da un steak cocido
 			if (steak_count != null and tomato_count != null):
 				if inventorybar.update_bar(Food.Items.STEAK, 1): 
 					inventorybar.update_bar(Food.Items.RAW_STEAK, -1)
@@ -79,6 +87,7 @@ func _on_object_interact(object: CollisionObject2D) -> void:
 			await get_tree().create_timer(0,5).timeout
 			player.stop_interact()
 		microwave:
+			# Si encuentra que están los ingredientes para el sandwich, lo cocina
 			if (chesse_count != null and bread_count != null and tomato_count != null
 			and steak_count != null):
 				if inventorybar.update_bar(Food.Items.SANDWICH, 1):
@@ -91,6 +100,7 @@ func _on_object_interact(object: CollisionObject2D) -> void:
 			await get_tree().create_timer(0,5).timeout
 			player.stop_interact()
 		stove:
+			# Si encuentra que hay ingredientes para el perro caliente, lo cocina
 			if (sausage_count != null and bread_count != null):
 				if inventorybar.update_bar(Food.Items.HOTDOG, 1): 
 					inventorybar.update_bar(Food.Items.SAUSAGE, -1)
@@ -100,6 +110,7 @@ func _on_object_interact(object: CollisionObject2D) -> void:
 			await get_tree().create_timer(0,5).timeout
 			player.stop_interact()
 		queue:
+			# Maneja la interacción con la cola de npc
 			actual_dish = kitchen.actual_dish
 			if inventory.has(actual_dish):
 				npcqueue.pop_npc()
@@ -113,7 +124,7 @@ func _on_object_interact(object: CollisionObject2D) -> void:
 	return
 
 
-# Hace la animación cuando se está cocinando
+## Hace la animación cuando se está cocinando
 func cooking_sphere(object: Node2D):
 	is_cooking = true
 	object.visible = true
@@ -128,11 +139,13 @@ func cooking_sphere(object: Node2D):
 	is_cooking = false
 
 
+## Activa la transferencia de objetos entre 2 barras
 func activate_transfer(tile1: TileBar, tile2: TileBar):
 	tile1.objective = tile2
 	tile2.objective = tile1
 
 
+## Desactiva la transferencia de objetos entre dos barras
 func desactivate_transfer(tile1: TileBar, tile2: TileBar):
 	tile1.objective = null
 	tile2.objective = null
