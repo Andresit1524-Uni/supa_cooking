@@ -1,13 +1,17 @@
 ## Estructura de los datos
 
 ### Ingredientes y recetas
-Primeramente, usaremos un enum para almacenar una lista directa de los ingredientes y de los platos. `FoodSprites` los relaciona usando recetas:
+Primeramente, usamos un enum unificado (`Food.Items`) para almacenar la lista de ingredientes y platos. `FoodSprites` los relaciona con sus texturas y `FoodRecipes` define las recetas de cada plato:
 
 ```mermaid
 classDiagram
 direction LR
 
-%% Autoload de datos
+%% Datos unificados
+class Food {
+    <<RefCounted>>
+}
+
 namespace Food {
     class Items { <<Enum>> }
 }
@@ -15,20 +19,23 @@ namespace Food {
 %% Sprites
 class FoodSprites {
     <<Resource>>
-    +Dictionary~Ingredients, Texture2D~ ingredient_sprites
-    +Dictionary~Dishes, Texture2D~ dish_sprites
+    +Dictionary~Food.Items, Texture2D~ food_sprites
 }
 
 %% Recetas
 class FoodRecipes {
-    +Dictionary~Dishes, Array~Ingredients~~ recipes_ingredients
+    +Dictionary~Food.Items, Array~ recipes
 }
 
 FoodSprites --o Items
 FoodRecipes --o Items
 ```
 
-Se implementarán en GDScript debido a que C# no permite exportar genéricos, los cuales eran necesarios para usar nuestro `DynamicArray`.
+`FoodRecipes` (`assets/data/food_recipes.gd`) y `FoodSprites` (`assets/data/food_sprites.gd`) se implementaron en GDScript por simplicidad y soporte para `@export`, ya que C# no permite exportar tipos genéricos como `DynamicArray`.
+
+> [!NOTE]
+>
+> `Food.Items` (`assets/data/food.gd`) define actualmente `NONE`, cinco ingredientes (`BREAD`, `CHEDDAR`, `SAUSAGE`, `RAW_STEAK`, `TOMATO`) y tres platos (`HOTDOG`, `SANDWICH`, `STEAK`).
 
 > [!Warning]
 >
@@ -37,11 +44,15 @@ Se implementarán en GDScript debido a que C# no permite exportar genéricos, lo
 > ```gdscript
 > # -> assets/data/food_recipes.gd
 > # Error: tipos anidados no soportados
-> var recipes_ingredientes: Dictionary[Dishes, Array[Food.Items]]
+> @export var recipes: Dictionary[Food.Items, Array[Food.Items]]
 > ```
 >
 > Por lo que usaremos un arreglo genérico de Godot en su lugar. C# si permite este anidamiento.
 > 
 > ```gdscript
-> var recipes_ingredientes: Dictionary[Dishes, Array]
+> @export var recipes: Dictionary[Food.Items, Array]
 > ```
+
+<!-- TODO:
+- FoodRecipes todavía no hereda de Resource ni se consulta en kitchen_interact.gd (las recetas en oven, microwave y stove están codificadas manualmente).
+-->
