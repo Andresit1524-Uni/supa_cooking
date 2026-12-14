@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2617" height="566" fill="#1f1f1f" aria-roledescription="flowchart" class="pele pele-flowchart" style="--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:#1f1f1f;--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,Google Sans Code NF);font-style:normal;font-variant:normal;font-size-adjust:none;font-language-override:normal;font-kerning:auto;font-optical-sizing:auto;font-feature-settings:normal;font-variation-settings:normal;font-weight:400;font-stretch:normal;font-size:16px;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,&quot;Segoe WPC&quot;, &quot;Segoe UI&quot;, sans-serif);--pele-bg:#ffffff;--pele-fg:#1f1f1f;--pele-fg-on-light:#1f1f1f;--pele-fg-on-dark:#ffffff;--pele-muted:#6e6e6e;--pele-line:#1f1f1f;--pele-surface:#f3f3f3;--pele-surface-alt:#e6e6e6;--pele-border:#8a8a8a;--pele-accent:#5b7bd5;--pele-critical:#e45756;--pele-error:#e45756;--pele-font:&quot;Segoe WPC&quot;, &quot;Segoe UI&quot;, sans-serif;--pele-font-mono:Google Sans Code NF;--pele-series-1:#4c78a8;--pele-series-2:#f58518;--pele-series-3:#54a24b;--pele-series-4:#e45756;--pele-series-5:#72b7b2;--pele-series-6:#eeca3b;--pele-series-7:#b279a2;--pele-series-8:#9d755d" viewBox="0 0 2617 566">
+    <g class="pele-clusters">
+        <g class="pele-cluster" data-id="Support">
+            <rect width="725.71" height="196" x="1883.13" y="193" fill="#e6e6e6" fill-opacity=".5" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text x="1960.67" y="218.6" fill="#6e6e6e" class="pele-cluster-label" text-anchor="middle">Pruebas y soporte</text>
+        </g>
+        <g class="pele-cluster" data-id="Addons">
+            <rect width="485.31" height="372" x="1349.82" y="8" fill="#e6e6e6" fill-opacity=".5" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text x="1472.61" y="33.6" fill="#6e6e6e" class="pele-cluster-label" text-anchor="middle">Plugins y estructuras (addons/)</text>
+        </g>
+        <g class="pele-cluster" data-id="Game">
+            <rect width="1010.84" height="520" x="258.98" y="38" fill="#e6e6e6" fill-opacity=".5" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text x="325.23" y="63.6" fill="#6e6e6e" class="pele-cluster-label" text-anchor="middle">Juego (assets/)</text>
+        </g>
+        <g class="pele-cluster" data-id="Uses">
+            <rect width="505.78" height="460" x="724.04" y="78" fill="#e6e6e6" fill-opacity=".5" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text x="796.46" y="103.6" fill="#6e6e6e" class="pele-cluster-label" text-anchor="middle">Usos en el juego</text>
+        </g>
+        <g class="pele-cluster" data-id="Scenes">
+            <rect width="333.05" height="202" x="298.98" y="223" fill="#e6e6e6" fill-opacity=".5" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text x="340.3" y="248.6" fill="#6e6e6e" class="pele-cluster-label" text-anchor="middle">Escenas</text>
+        </g>
+    </g>
+    <g fill="none" stroke="#1f1f1f" stroke-linecap="round" class="pele-edges">
+        <g class="pele-edge" data-id="L_Core_Start_0">
+            <path d="M210.98 287h121"/>
+            <path fill="#1f1f1f" stroke="none" d="m338.98 287-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Start_Kitchen_0">
+            <path d="M460.3 287h41"/>
+            <path fill="#1f1f1f" stroke="none" d="m508.3 287-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Kitchen_States_0">
+            <path d="M592.04 275h40c24.8 0 40-25.27 40-66.5s19.76-66.5 52-66.5h50.94"/>
+            <path fill="#1f1f1f" stroke="none" d="m781.98 142-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Kitchen_Orders_0">
+            <path d="M592.04 281h80c26 0 26-51 52-51h35.57"/>
+            <path fill="#1f1f1f" stroke="none" d="m766.61 230-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Kitchen_Dishes_0">
+            <path d="M592.04 293h92c20 0 20 33 40 33h33"/>
+            <path fill="#1f1f1f" stroke="none" d="m764.04 326-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Kitchen_Inventory_0">
+            <path d="M592.04 287h40c24.8 0 40 22.61 40 59.5s19.76 59.5 52 59.5h47.05"/>
+            <path fill="#1f1f1f" stroke="none" d="m778.09 406-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Kitchen_Recipes_0">
+            <path d="M592.04 299h40c17.36 0 28 37.05 28 97.5s24.32 97.5 64 97.5h73.03"/>
+            <path fill="#1f1f1f" stroke="none" d="m804.07 494-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Laundry_Dishes_0">
+            <path d="M454.88 381h217.16c26 0 26-71 52-71h33"/>
+            <path fill="#1f1f1f" stroke="none" d="m764.04 310-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Inventory_Media_0">
+            <path d="M975.28 414c24.52 0 24.52 28 49.05 28h6"/>
+            <path fill="#1f1f1f" stroke="none" d="m1037.33 442-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Recipes_Media_0">
+            <path d="M949.3 486c37.51 0 37.51-28 75.03-28h6"/>
+            <path fill="#1f1f1f" stroke="none" d="m1037.33 458-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_States_FSM_0">
+            <path d="M971.38 142h298.44c40 0 40-70 80-70h33"/>
+            <path fill="#1f1f1f" stroke="none" d="m1389.82 72-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_FSM_Graph_0">
+            <path d="M1568.73 72h81.62"/>
+            <path fill="#1f1f1f" stroke="none" d="m1657.35 72-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Orders_Queue_0">
+            <path d="M986.76 230h283.06c40 0 40-70 80-70h61.19"/>
+            <path fill="#1f1f1f" stroke="none" d="m1418.01 160-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Dishes_Stack_0">
+            <path d="M989.33 318h320.49c20 0 20 18 40 18h92.03"/>
+            <path fill="#1f1f1f" stroke="none" d="m1448.85 336-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Inventory_Hash_0">
+            <path d="M975.28 398c31.02 0 31.02-32 62.05-32h232.49c17.36 0 28-23.94 28-63s19.76-63 52-63h67.67"/>
+            <path fill="#1f1f1f" stroke="none" d="m1424.49 240-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Recipes_Hash_0">
+            <path d="M949.3 502c44.01 0 44.01 14 88.03 14h232.49c24.8 0 40-49.4 40-130s15.2-130 40-130h67.67"/>
+            <path fill="#1f1f1f" stroke="none" d="m1424.49 256-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Queue_DynArr_0">
+            <path stroke-dasharray="3 4" d="M1540.54 160h89.31c7.69 0 7.69 80 15.37 80h5.13"/>
+            <path fill="#1f1f1f" stroke="none" d="m1657.35 240-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Stack_DynArr_0">
+            <path stroke-dasharray="3 4" d="M1509.7 336h120.15c7.69 0 7.69-80 15.37-80h5.13"/>
+            <path fill="#1f1f1f" stroke="none" d="m1657.35 256-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Addons_Bench_0">
+            <path d="M1835.13 194c24 0 24 63 48 63h33"/>
+            <path fill="#1f1f1f" stroke="none" d="m1923.13 257-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Bench_CSV_0">
+            <path d="M2128.12 257h41"/>
+            <path fill="#1f1f1f" stroke="none" d="m2176.12 257-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_CSV_Docs_0">
+            <path d="M2321.19 257h41"/>
+            <path fill="#1f1f1f" stroke="none" d="m2369.19 257-8 3.36v-6.72Z" class="pele-marker"/>
+        </g>
+        <g class="pele-edge" data-id="L_Raw_Media_0">
+            <path stroke-dasharray="3 4" d="M1950.42 345h-67.29c-24 0-24 105-48 105h-638.31"/>
+            <path fill="#1f1f1f" stroke="none" d="m1189.82 450 8-3.36v6.72Z" class="pele-marker"/>
+        </g>
+    </g>
+    <g class="pele-edge-labels" font-size="14">
+        <g class="pele-edge-label" data-id="L_Queue_DynArr_0">
+            <rect width="36.62" height="21" x="1591.23" y="149.5" fill="#fff" rx="3"/>
+            <text x="1609.54" y="164.9" text-anchor="middle">base</text>
+        </g>
+        <g class="pele-edge-label" data-id="L_Stack_DynArr_0">
+            <rect width="36.62" height="21" x="1591.23" y="325.5" fill="#fff" rx="3"/>
+            <text x="1609.54" y="340.9" text-anchor="middle">base</text>
+        </g>
+    </g>
+    <g class="pele-nodes">
+        <g class="pele-node pele-shape-rect" data-id="Core" transform="translate(109.49 287)">
+            <rect width="202.98" height="48" x="-101.49" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Configuración y señales</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Start" transform="translate(399.64 287)">
+            <rect width="121.31" height="48" x="-60.66" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Menú inicial</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Kitchen" transform="translate(550.17 287)">
+            <rect width="83.74" height="48" x="-41.87" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Cocina</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Laundry" transform="translate(399.64 381)">
+            <rect width="110.48" height="48" x="-55.24" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Lavaplatos</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="States" transform="translate(876.68 142)">
+            <rect width="189.4" height="48" x="-94.7" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Estados del personaje</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Orders" transform="translate(876.68 230)">
+            <rect width="220.16" height="48" x="-110.08" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Cola de clientes y pedidos</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Dishes" transform="translate(876.68 318)">
+            <rect width="225.29" height="48" x="-112.64" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Armado y lavado de platos</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Inventory" transform="translate(876.68 406)">
+            <rect width="197.19" height="48" x="-98.59" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Inventario y almacenes</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Recipes" transform="translate(876.68 494)">
+            <rect width="145.23" height="48" x="-72.62" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Recetas y datos</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Media" transform="translate(1113.57 450)">
+            <rect width="152.49" height="48" x="-76.25" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Sprites y fuentes</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="FSM" transform="translate(1479.28 72)">
+            <rect width="178.91" height="48" x="-89.46" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Máquina de estados</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Graph" transform="translate(1694.88 72)">
+            <rect width="75.06" height="48" x="-37.53" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Grafo</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Queue" transform="translate(1479.28 160)">
+            <rect width="122.53" height="48" x="-61.27" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Cola circular</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="DynArr" transform="translate(1736.24 248)">
+            <rect width="157.78" height="48" x="-78.89" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Arreglo dinámico</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Stack" transform="translate(1479.28 336)">
+            <rect width="60.85" height="48" x="-30.43" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Pila</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Hash" transform="translate(1479.28 248)">
+            <rect width="109.57" height="48" x="-54.79" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Tabla hash</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Bench" transform="translate(2025.63 257)">
+            <rect width="204.99" height="48" x="-102.5" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Pruebas de rendimiento</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="CSV" transform="translate(2248.65 257)">
+            <rect width="145.06" height="48" x="-72.53" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Resultados CSV</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Docs" transform="translate(2479.01 257)">
+            <rect width="219.66" height="48" x="-109.83" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Documentación e informe</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="Raw" transform="translate(2025.63 345)">
+            <rect width="150.41" height="48" x="-75.2" y="-24" fill="#f3f3f3" stroke="#8a8a8a" rx="4" style="rx:var(--_r)"/>
+            <text y="5.6" class="pele-label" text-anchor="middle">Recursos crudos</text>
+        </g>
+    </g>
+</svg>
