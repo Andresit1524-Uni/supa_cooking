@@ -189,3 +189,4 @@ El proyecto nos enseñó a escoger la estructura de datos correcta para cada pat
 + Typst, "Page setup guide," _Typst documentation_, 2026. [En línea]. Disponible: #link("https://typst.app/docs/guides/page-setup/").
 + T. H. Cormen, C. E. Leiserson, R. L. Rivest y C. Stein, _Introduction to Algorithms_, 3.ª ed. Cambridge, MA: MIT Press, 2009.
 + Equipo Supa Cooking, "Supa Cooking: segunda entrega," 2026. [En línea]. Disponible: #link("https://github.com/Andresit1524-Uni/supa_cooking/blob/main/docs/Informe/segunda_entrega.pdf").
++ Equipo Supa Cooking, "Supa Cooking (repositorio del proyecto)," 2026. [En línea]. Disponible: #link("https://github.com/Andresit1524-Uni/supa_cooking").
