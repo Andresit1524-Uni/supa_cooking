@@ -17,7 +17,7 @@ class_name TileBar extends GridContainer
 ## Tilebar a la que se dirigirán los objetos que se transladen
 @export var objective: TileBar
 ## HashMap que almacena los objetos que tiene la barra actual
-var bar_objects: HashTable = HashTable.new()
+var bar_objects := HashTable.new()
 
 
 func _ready() -> void:
