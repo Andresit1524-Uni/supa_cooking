@@ -17,7 +17,7 @@ class_name TileBar extends GridContainer
 ## Tilebar a la que se dirigirán los objetos que se transladen
 @export var objective: TileBar
 ## HashMap que almacena los objetos que tiene la barra actual
-@export var bar_objects: Dictionary
+var bar_objects := HashTable.new()
 
 
 func _ready() -> void:
@@ -54,7 +54,10 @@ func _set_capacity() -> bool:
 
 ## Actualiza el HashMap de los objetos de la tilebar junto a la parte visual
 func update_bar(key: Food.Items, value: int) -> bool:
-	var current_amount: int = bar_objects.get(key, 0) + value
+	var original_amount = bar_objects.get_value(key)
+	if original_amount == null:
+		original_amount = 0
+	var current_amount: int = original_amount + value
 
 	if current_amount < 0:
 		return false
@@ -67,15 +70,14 @@ func update_bar(key: Food.Items, value: int) -> bool:
 
 	#Si una clave queda en 0, se borra, si no, se actualiza en el HashMap
 	if current_amount <= 0:
-		bar_objects.erase(key)
+		bar_objects.remove(key)
 	else:
-		bar_objects.set(key, current_amount)
+		bar_objects.set_value(key, current_amount)
 	# Arreglo auxiliar para poder mostrar la parte visual de lo contenido
 	var tiles: Array[Dictionary] = []
-
 	# Se recorre el HashMap y se colocan los objetos en la interfaz visual
 	for food in bar_objects.keys():
-		var total: int = bar_objects.get(food)
+		var total: int = bar_objects.get_value(food)
 		# Se divide la cantidad de objetos en el hashmap en montos de a 10
 		while total > 0:
 			var amount: int = mini(total, 10)
@@ -109,7 +111,7 @@ func _required_tiles(target_key: Food.Items, target_amount: int) -> int:
 		if food == target_key:
 			continue
 		else:
-			total_tiles += ceili(float(bar_objects.get(food)) / 10)
+			total_tiles += ceili(float(bar_objects.get_value(food)) / 10)
 	total_tiles += ceili(float(target_amount) / 10)
 
 	return total_tiles

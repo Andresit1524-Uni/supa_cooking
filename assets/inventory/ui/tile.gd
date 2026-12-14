@@ -36,6 +36,7 @@ func set_data(new_ingredient: Food.Items, new_count: int) -> void:
 ## Actualiza la etiqueta de la cuenta
 func _update_label() -> void:
 	if not label: return
+	label.visible = count != 0
 	label.text = str(count)
 
 

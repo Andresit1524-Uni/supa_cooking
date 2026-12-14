@@ -42,7 +42,7 @@ func _keys_equal(left, right) -> bool:
 
 func set_value(key, value) -> void:
 	var index: int = index(key)
-	var bucket: Array[Entry] = _buckets[index]
+	var bucket: Array = _buckets[index]
 	for i in range(bucket.size()):
 		if _keys_equal(bucket[i].key, key):
 			bucket[i].value = value
@@ -74,6 +74,15 @@ func has(key) -> bool:
 			return true
 	# Retornamos false al no encontrar el dato en el for
 	return false
+
+
+## Retorna toda las claves del HashMap
+func keys() -> Array:
+	var all_keys: Array = []
+	for bucket in _buckets:
+		for entry in bucket:
+			all_keys.append(entry.key)
+	return all_keys
 
 	
 func remove(key) -> bool:
